@@ -6,12 +6,8 @@ weights/
 *.last.pth
 *.npz
 
-# Results: keep lightweight reports/manuscripts, ignore figures/arrays/raw outputs
-results/**
-!results/**/
-!results/**/*.md
-!results/**/*.json
-!results/**/*.csv
+# Experiment results (kept out of the repository)
+results/
 
 # Python
 __pycache__/
