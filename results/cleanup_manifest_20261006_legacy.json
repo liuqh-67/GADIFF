@@ -1,0 +1,31 @@
+{
+  "date": "2026-10-06",
+  "scope": "CEAJ 旧版本（superseded）产物清理；现役链未动",
+  "user_instruction": "还有类似的，也一并找到并删除，但是需要你逐个核对，不能删除当前用到的（确认选择：全部删除）",
+  "audit_method": "6 个并行溯源代理：最终链 import 链追踪（TrainCondition/DiffusionCondition 模块级 import 逐一核验）、5 个最终结果目录全量 grep、权重 checkpoint 内 training_args 抽验、逐文件入边引用检查；runId=wf_ce097a2e-dca",
+  "current_chain_definition": "最终论文仅由 results/{pattrs_v4,ablation_v11_d1_ratio,sens_v4,case_v4,paper_v4} + results/ablation_paper(现役权重训练溯源) + weights 现役 26 文件 + cache{sdf_d1,d2,gshhsf×2,paper_text} + 根目录现役 .py + tests 9 个用例文件 构成",
+  "deleted_groups": {
+    "1_v2_v3_v4ctrl_logs_drivers": ["train_v2_d1.log","train_v2_d2.log","train_v3_d1.log","train_v4ctrl_d1.log","eval_v3_final_d1.txt","eval_v4ctrl_d1.log","eval_fused_v4ctrl_d1.log","run_v4_ablate.sh","run_v4b.sh","run_v4ctrl.sh","run_v4fix_all.sh","run_fused_evals.sh","run_final_d2.sh"],
+    "2_noaa_search_tune_era": ["run_noaa_all.sh","run_noaa_quick.sh","run_nd_search_d1.sh","run_nd_search_d2.sh","search_driver.py","position_search.py","refine_search.py","converge_search.py","inference_search.py","tune2_search.py","tune3_extend.py","tune4_sensitivity.py","finalize_best.py","report_tuning.py","analyze_search.py","benchmark_training.py","ablation_summary.py","run_experiments.py"],
+    "3_vdsplit_raw_era": ["prepare_raw_dataset.py","compare_raw_training.py","audit_vdsplit_raw.py","dryrun_glitch.py","prepare_raw_dataset.log","audit_vdsplit_raw.log","dryrun_glitch.log"],
+    "4_diagnosis_era": ["analysis_d1_blend.py","analysis_d1_offline.py","analysis_d1_shrink.py","analysis_error_structure.py","analysis_d1_ablation_diagnosis.py","eval_boundary.py","plot_case_traj0115.py"],
+    "5_old_frameworks_docs_tests": ["run_ablation_r08.py","ablation_reuse.py","sensitivity/","configs/global_local_d{1,2}_{train,eval}.json ×4","GLOBAL_LOCAL_MAPS.md","PARAMETER_SENSITIVITY_PLAN.md","ABLATION_REUSE_REVIEW_20260921.md","RAW_TRAINING.md","REVIEW_20260920.md","ABLATION_R08.md","BOUNDARY_FIXES.md","tests/test_{ablation_r08,sensitivity_r08,global_local_maps,optimization}.py"],
+    "6_old_results_dirs": {"results/pilot_v10_d1": "847MB v10 全模块时代", "results/pilot_v10_d2": "7.5GB", "results/sens_d1": "4.8GB 旧敏感性框架(make_configs_sens4.py 注明 retired)", "results/plain_d1_r08": "35MB r08 诊断", "results/FINAL_SUMMARY.md": "v10 时代汇总"},
+    "7_old_weights_15_files": "gadiff_d1_{a1_mstg,a2_map,a3_geo,b2_geo,b3_kin,b4_cog}.pth+.last(旧a/b系,已被v5/v11重训臂取代,零引用)、gadiff_d2_v7_h0.pth+.last(hist判负D2对照臂,仅ablation_paper/p2存档引用)、gadiff_d2_v9_hk.pth.tmp(中断残片) ≈2.73GB",
+    "8_old_mask_sdf_caches": {"cache/sdf_land_mask.npz": "141MB", "cache/sdf_land_mask2.npz": "163MB", "note": "与保留的 sdf_d1/d2.npz 字节级相同(cmp验证)；sdf_d1/d2 因 baselines/pgdpm/ceaj_eval.py 硬编码而保留"},
+    "9_hist_prior_builders": ["hist_prior/build_history_data.py", "hist_prior/build_density_bbox.py", "kept: hist_prior/conditional_density.py(TrainCondition.py:503,510 惰性 import 接缝，删除会在现役代码留悬空引用)"]
+  },
+  "total_reclaimed": "~16.2GB",
+  "kept_trap_warnings": {
+    "hard_imports": "raw_training.py / model_selection.py / completion_records.py / inference_fusion.py / hist_field.py 为 TrainCondition/DiffusionCondition 模块级硬 import，名字像旧时代实为现役库，已保留",
+    "naming_traps": "weights/gadiff_d1_v4_b0_base.pth 与 v5_* 系带旧版本号但是表5/6 现役臂(经 model_path grep 与 ARMS 表验证)；全部 13 族 26 文件保留",
+    "ablation_paper": "107MB，现役权重(v4_b0_base/v5_b1_geo/v5_b2_kin/v5_b3_cog/d2_v7_h1)的唯一训练溯源 + v11 消融 r0.8 completions 拷贝来源，保留"
+  },
+  "disclosed_losses": [
+    "删 sens_d1 后论文 03 §6 '沿旧框架(sens_d1)删除 τ_m/kin_floor 曲线'一句仍真实但无法从原始数据复核",
+    "删 FINAL_SUMMARY.md + pilot_v10 后 v10 时代数字(8166/5118 等)无处可查(论文未引用)",
+    "README.md/args.py 帮助文本中指向被删文件的链接失效(纯文字，不影响运行)"
+  ],
+  "post_checks": "结构：results/ 仅剩 5 最终目录+ablation_paper+2 manifest；weights 26 文件=13 族×2；cache 5 文件；tests 9 文件；根目录 13 .py+2 .md。功能：python -c 'import MainCondition' OK；pytest --collect-only 56 用例零报错",
+  "follow_up_outside_scope": "experiments/run_processed_attrs_all.py 为 pattrs_v3 标签(已被 results/pattrs_v4/run_pattrs_v4.sh 取代)，位于 CEAJ 之外，未处理，可另行决定"
+}

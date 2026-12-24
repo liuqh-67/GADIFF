@@ -1,0 +1,27 @@
+# Datasets, model weights and large/generated experiment artifacts
+data/
+cache/
+weights/
+*.pth
+*.last.pth
+*.npz
+
+# Results: keep lightweight reports/manuscripts, ignore figures/arrays/raw outputs
+results/**
+!results/**/
+!results/**/*.md
+!results/**/*.json
+!results/**/*.csv
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

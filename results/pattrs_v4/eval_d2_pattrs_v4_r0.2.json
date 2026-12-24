@@ -1,0 +1,82 @@
+{
+  "gadiff_mean": {
+    "lon_mae": 0.025490276195155714,
+    "lon_rmse": 0.034504230123572385,
+    "lat_mae": 0.022721998773779572,
+    "lat_rmse": 0.03109235000267386,
+    "hav_mae_m": 3984.0287626480012,
+    "hav_rmse_m": 4893.71595582172,
+    "sog_mae_kn": 0.809813313467416,
+    "sog_rmse_kn": 1.0859128182589177,
+    "cog_mae_deg": 6.362829676241965,
+    "cog_rmse_deg": 12.209843810132742,
+    "kin_mae_m": 2889.575331650482,
+    "kin_rmse_m": 3818.9458881225737,
+    "lfr": 0.0,
+    "n_points": 1020.0
+  },
+  "gadiff_std": {
+    "lon_mae": 0.0010955336191985513,
+    "lon_rmse": 0.0018999922749222333,
+    "lat_mae": 0.0005570449609459148,
+    "lat_rmse": 0.0011251259516127596,
+    "hav_mae_m": 97.72983270187171,
+    "hav_rmse_m": 141.71672992413315,
+    "sog_mae_kn": 0.01999061896350267,
+    "sog_rmse_kn": 0.03829465596824244,
+    "cog_mae_deg": 0.2592202007791447,
+    "cog_rmse_deg": 0.9323069541576018,
+    "kin_mae_m": 49.59176245697188,
+    "kin_rmse_m": 113.43191633156937,
+    "lfr": 0.0,
+    "n_points": 0.0
+  },
+  "trajectory_files": {
+    "grid": [
+      "completions_d2_pattrs_v4/grid/r0.2_rep000.jsonl",
+      "completions_d2_pattrs_v4/grid/r0.2_rep001.jsonl",
+      "completions_d2_pattrs_v4/grid/r0.2_rep002.jsonl",
+      "completions_d2_pattrs_v4/grid/r0.2_rep003.jsonl",
+      "completions_d2_pattrs_v4/grid/r0.2_rep004.jsonl"
+    ],
+    "raw": [
+      "completions_d2_pattrs_v4/raw/r0.2_rep000.jsonl",
+      "completions_d2_pattrs_v4/raw/r0.2_rep001.jsonl",
+      "completions_d2_pattrs_v4/raw/r0.2_rep002.jsonl",
+      "completions_d2_pattrs_v4/raw/r0.2_rep003.jsonl",
+      "completions_d2_pattrs_v4/raw/r0.2_rep004.jsonl"
+    ]
+  },
+  "gadiff_raw_mean": {
+    "lon_mae": 0.0037497565028365653,
+    "lon_rmse": 0.0085551016540572,
+    "lat_mae": 0.005358736101450807,
+    "lat_rmse": 0.013976380340271332,
+    "hav_mae_m": 770.3586831966211,
+    "hav_rmse_m": 1775.9147965011791,
+    "sog_mae_kn": 0.5955003071223942,
+    "sog_rmse_kn": 0.8458953048007789,
+    "cog_mae_deg": 6.698653754424507,
+    "cog_rmse_deg": 16.105327428868126,
+    "kin_mae_m": 524.767389353905,
+    "kin_rmse_m": 982.919862967022,
+    "lfr": 0.0,
+    "n_points": 1020.0
+  },
+  "gadiff_raw_std": {
+    "lon_mae": 0.0,
+    "lon_rmse": 0.0,
+    "lat_mae": 0.0,
+    "lat_rmse": 0.0,
+    "hav_mae_m": 0.0,
+    "hav_rmse_m": 2.2737367544323206e-13,
+    "sog_mae_kn": 0.002504108323320931,
+    "sog_rmse_kn": 0.006582146875355045,
+    "cog_mae_deg": 0.12361587556100814,
+    "cog_rmse_deg": 0.4670365149474528,
+    "kin_mae_m": 6.707400102867622,
+    "kin_rmse_m": 13.894108899811565,
+    "lfr": 0.0,
+    "n_points": 0.0
+  }
+}
